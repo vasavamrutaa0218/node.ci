@@ -1,13 +1,15 @@
+
 FROM node:22-alpine
 
-workdir /app
+WORKDIR /app
 
-copy package*.json./
+COPY package*.json ./
 
-run npm ci
+RUN npm ci
 
-copy . .
+COPY . .
 
 expose 3000
 
-cmd ["npm","start"]
+CMD ["npm", "start"]
+
