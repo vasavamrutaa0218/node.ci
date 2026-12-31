@@ -107,8 +107,8 @@ jobs:
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: Global
+          role-to-assume: ${{ secrets.ARN_KEY_AWS }}
+          aws-region: eu-north-1
 
       # Step 9: Login to AWS ECR
       - name: Login to Amazon ECR
