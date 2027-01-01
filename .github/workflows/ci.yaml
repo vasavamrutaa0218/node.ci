@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -36,7 +36,7 @@ jobs:
       - name: Build Docker Image
         run: docker build -t myapp:${{ github.sha }} .
 
-      name: Node.js CI Pipeline
+    -name: Node.js CI Pipeline
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
     steps:
 
       # Step 1: Get GitHub Code
-      - name: Checkout Code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       # Step 2: Setup Node.js
