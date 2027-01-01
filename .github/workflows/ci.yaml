@@ -36,7 +36,7 @@ jobs:
       - name: Build Docker Image
         run: docker build -t myapp:${{ github.sha }} .
 
-    -name: Node.js CI Pipeline
+      -  name: Node.js CI Pipeline
 
 on:
   push:
