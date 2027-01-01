@@ -1,5 +1,4 @@
 
-
 name: Node.js Docker CI Pipeline
 
 on:
@@ -16,45 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Install Dependencies
-        run: npm ci
-
-      - name: Run Tests
-        run: npm test --if-present
-
-      - name: Build Application
-        run: npm run build --if-present
-
-      - name: Build Docker Image
-        run: docker build -t myapp:${{ github.sha }} .
-
-      -  name: Node.js CI Pipeline
-
-on:
-  push:
-    branches:
-      - master
-
-# GitHub OIDC permissions
-permissions:
-  id-token: write
-  contents: read
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-
-      # Step 1: Get GitHub Code
+      # Step 1: Checkout Repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
@@ -62,11 +23,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '22'
 
       # Step 3: Install Dependencies
       - name: Install Dependencies
-      # Install Dependencies
         run: npm ci
 
       # Step 4: Run Tests
@@ -79,10 +39,9 @@ jobs:
 
       # Step 6: Build Docker Image
       - name: Build Docker Image
-        run: |
-          docker build -t myapp:${{ github.sha }} .
+        run: docker build -t myapp:${{ github.sha }} .
 
-      # Step 7: Debug OIDC Token Claims
+      # Step 7: Debug OIDC Claims
       - name: Debug OIDC Claims
         env:
           ACTIONS_ID_TOKEN_REQUEST_URL: ${{ env.ACTIONS_ID_TOKEN_REQUEST_URL }}
@@ -115,7 +74,7 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: eu-north-1
 
-      # Step 9: Login to AWS ECR
+      # Step 9: Login to Amazon ECR
       - name: Login to Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
 
@@ -123,10 +82,10 @@ jobs:
       - name: Tag Docker Image
         run: |
           docker tag myapp:${{ github.sha }} \
-          717701431646.dkr.ecr.eu-north-1.amazonaws.com/nodeci-cd:${{ github.sha }}
+            717701431646.dkr.ecr.eu-north-1.amazonaws.com/nodeci-cd:${{ github.sha }}
 
-      # Step 11: Push Docker Image to ECR
+      # Step 11: Push Docker Image
       - name: Push Docker Image
         run: |
           docker push \
-          717701431646.dkr.ecr.eu-north-1.amazonaws.com/nodeci-cd:${{ github.sha }}
+            717701431646.dkr.ecr.eu-north-1.amazonaws.com/nodeci-cd:${{ github.sha }}
